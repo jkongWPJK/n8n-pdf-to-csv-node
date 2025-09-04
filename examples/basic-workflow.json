@@ -1,0 +1,77 @@
+{
+  "name": "PDF to CSV Conversion Example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start",
+      "name": "Start",
+      "type": "n8n-nodes-base.start",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        "options": {}
+      },
+      "id": "http-request",
+      "name": "Download PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "convert",
+        "inputType": "binaryData",
+        "binaryPropertyName": "data",
+        "parsingMethod": "autoDetect",
+        "outputFormat": "csvString",
+        "csvDelimiter": ",",
+        "includeHeaders": true,
+        "skipEmptyLines": true
+      },
+      "id": "pdf-to-csv",
+      "name": "Convert PDF to CSV",
+      "type": "n8n-nodes-pdf-to-csv.pdfToCsv",
+      "typeVersion": 1,
+      "position": [680, 300]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Download PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF": {
+      "main": [
+        [
+          {
+            "node": "Convert PDF to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "example"
+  },
+  "id": "pdf-to-csv-example",
+  "tags": []
+}

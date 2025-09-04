@@ -1,0 +1,74 @@
+{
+  "name": "n8n-nodes-pdf-to-csv",
+  "version": "2.6.1",
+  "description": "n8n community node to convert PDF documents to CSV format with advanced structure detection, smart extraction method selection, and enhanced table preservation for ERP documents",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "pdf",
+    "csv",
+    "conversion",
+    "automation",
+    "workflow"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/jkong0221/n8n-nodes-pdf-to-csv#readme",
+  "author": {
+    "name": "jkong0221",
+    "email": "jkong0221@example.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jkong0221/n8n-nodes-pdf-to-csv.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jkong0221/n8n-nodes-pdf-to-csv/issues"
+  },
+  "engines": {
+    "node": ">=18.10",
+    "pnpm": ">=7.18"
+  },
+  "packageManager": "pnpm@7.18.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint \"nodes/**/*.ts\" \"credentials/**/*.ts\"",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint",
+    "prepare": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/PdfToCsvApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/PdfToCsv/PdfToCsv.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.7",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.29.0",
+    "gulp": "^5.0.1",
+    "n8n-workflow": "*",
+    "prettier": "^2.7.1",
+    "typescript": "^4.8.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "dependencies": {
+    "papaparse": "^5.4.1",
+    "pdf-parse": "^1.1.1",
+    "pdf2pic": "^3.2.0",
+    "pdfreader": "^3.0.7",
+    "tesseract.js": "^5.1.1",
+    "xlsx": "^0.18.5"
+  }
+}
